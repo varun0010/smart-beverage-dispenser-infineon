@@ -1,6 +1,0 @@
-Connect
-exec EnableEraseAllFlashBanks
-LoadFile C:/Users/s/mtw/PSOC_Edge_mater/build/app_combined.hex 0 reset
-Reset
-Go
-Exit

@@ -1,0 +1,10 @@
+﻿# ModusToolbox build outputs
+**/build/
+**/.ninja_log
+**/.ninja_deps
+
+# IDE/user-specific
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

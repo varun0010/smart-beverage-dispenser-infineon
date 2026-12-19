@@ -1,1 +1,0 @@
--c -mcpu=cortex-m55 -O0 -g -DMTB_LLVM_EMBEDDED_ARM -mfloat-abi=hard -mfpu=fp-armv8-fullfp16-d16 -mthumb -ffunction-sections -fdata-sections -Wall --target=arm-none-eabi -fintegrated-cc1 -fintegrated-objemitter -fshort-enums -O1 -MMD -MP -MF $out.d -MT $out
