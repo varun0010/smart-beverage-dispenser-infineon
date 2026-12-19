@@ -1,0 +1,1 @@
+-c -mcpu=cortex-m55 -mfloat-abi=hard -mfpu=fp-armv8-fullfp16-d16 -mthumb -ffunction-sections -fdata-sections -Wall --target=arm-none-eabi -fintegrated-cc1 -fintegrated-objemitter

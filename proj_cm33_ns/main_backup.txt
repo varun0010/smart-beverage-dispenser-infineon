@@ -1,0 +1,153 @@
+
+/*******************************************************************************
+* CM33 Non-Secure Application
+*******************************************************************************/
+
+#include "cybsp.h"
+#include "cy_retarget_io.h"
+#include "mtb_ipc.h"
+#include "mtb_hal_uart_impl.h"
+#include "../voice_command_ipc.h"
+
+/* Debug UART objects */
+static mtb_hal_uart_t debug_uart;
+static cy_stc_scb_uart_context_t debug_uart_context;
+
+/* CM55 boot configuration */
+#define CM55_BOOT_WAIT_TIME_USEC (10U)
+#define CM55_APP_BOOT_ADDR \
+    (CYMEM_CM33_0_m55_nvm_START + CYBSP_MCUBOOT_HEADER_SIZE)
+
+/* IPC receiver */
+static mtb_ipc_mbox_receiver_t voice_receiver;
+static mtb_ipc_mbox_data_t *voice_mbox_data;
+
+/* IPC mailbox configuration */
+static const mtb_ipc_mbox_config_t voice_mbox_config =
+{
+    .mailbox_idx = VOICE_IPC_MAILBOX_INDEX,
+    .read_semaphore_num = VOICE_IPC_READ_SEMAPHORE,
+    .write_semaphore_num = VOICE_IPC_WRITE_SEMAPHORE
+};
+
+int main(void)
+{
+    cy_rslt_t result;
+    voice_command_t received_command;
+    void *payload;
+
+    /* Initialize BSP */
+    result = cybsp_init();
+    if (CY_RSLT_SUCCESS != result)
+    {
+        CY_ASSERT(0);
+    }
+
+    __enable_irq();
+
+    /* Initialize debug UART using HAL v3 */
+    result = mtb_hal_uart_setup(
+        &debug_uart,
+        &CYBSP_DEBUG_UART_hal_config,
+        &debug_uart_context,
+        NULL
+    );
+
+    if (CY_RSLT_SUCCESS != result)
+    {
+        CY_ASSERT(0);
+    }
+
+    result = cy_retarget_io_init(&debug_uart);
+
+    if (CY_RSLT_SUCCESS != result)
+    {
+        CY_ASSERT(0);
+    }
+
+    printf("\r\nCM33 NS: Smart Beverage Dispenser\r\n");
+    printf("Initializing IPC receiver...\r\n");
+
+    /* Allocate mailbox data in shared memory */
+    MTB_IPC_MBOX_DATA_ALLOC(voice_mbox_data);
+
+    result = mtb_ipc_mbox_receiver_init(
+        &cybsp_cm33_ipc_instance,
+        &voice_receiver,
+        voice_mbox_data,
+        &voice_mbox_config
+    );
+
+    if (CY_RSLT_SUCCESS != result)
+    {
+        CY_ASSERT(0);
+    }
+
+    printf("IPC receiver initialized successfully.\r\n");
+
+    /* Start CM55 after receiver initialization */
+    Cy_SysEnableCM55(
+        MXCM55,
+        CM55_APP_BOOT_ADDR,
+        CM55_BOOT_WAIT_TIME_USEC
+    );
+
+    printf("Waiting for voice commands...\r\n");
+
+    while (1)
+    {
+        payload = NULL;
+
+        result = mtb_ipc_mbox_receiver_get(
+            &voice_receiver,
+            &payload,
+            MTB_IPC_NEVER_TIMEOUT
+        );
+
+        if (CY_RSLT_SUCCESS == result)
+        {
+            if (payload != NULL)
+            {
+                received_command = *((voice_command_t *)payload);
+
+                printf("\r\n========== DISPENSER ==========\r\n");
+
+                if (received_command.intent == VOICE_INTENT_DISPENSE)
+                {
+                    if (received_command.beverage == BEVERAGE_WATER)
+                    {
+                        printf("Beverage: Water\r\n");
+                    }
+                    else if (received_command.beverage == BEVERAGE_JUICE)
+                    {
+                        printf("Beverage: Juice\r\n");
+                    }
+                    else if (received_command.beverage == BEVERAGE_COFFEE)
+                    {
+                        printf("Beverage: Coffee\r\n");
+                    }
+                    else
+                    {
+                        printf("Unknown beverage\r\n");
+                    }
+
+                    printf("Requested quantity: %lu mL\r\n",
+                           (unsigned long)received_command.quantity);
+
+                    printf("Dispensing completed (SIMULATION).\r\n");
+                }
+
+                printf("===============================\r\n");
+            }
+        }
+        else
+        {
+            printf("IPC receive failed: %lu\r\n",
+                   (unsigned long)result);
+        }
+    }
+
+    return 0;
+}
+
+/* [] END OF FILE */

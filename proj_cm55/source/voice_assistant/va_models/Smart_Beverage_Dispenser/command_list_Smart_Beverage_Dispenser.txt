@@ -1,0 +1,12 @@
+dispense water <numbers150to550by5> {}
+dispense juice <numbers150to550by5> {}
+dispense coffee <numbers150to550by5> {}
+give me water <numbers150to550by5> {}
+give me juice <numbers150to550by5> {}
+give me coffee <numbers150to550by5> {}
+I want water <numbers150to550by5> {}
+I want juice <numbers150to550by5> {}
+I want coffee <numbers150to550by5> {}
+pour water <numbers150to550by5> {}
+pour juice <numbers150to550by5> {}
+pour coffee <numbers150to550by5> {}

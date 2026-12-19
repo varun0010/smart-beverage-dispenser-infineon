@@ -1,0 +1,80 @@
+{
+    "projectName": "smart_beverage_dispenser",
+    "settings": {
+        "arm_core_id": "U55",
+        "ww_false_fraction": 0.0001,
+        "cmd_reject_fraction": 1,
+        "sod_ww_noactivity_timeout_ms": 500,
+        "ww_cmd_maxwwgap_ms": 1500,
+        "cmd_timeout_adjust_level": 0,
+        "dict": "English-US"
+    },
+    "wakewords": [
+        {
+            "interjections": [
+                "Hey"
+            ],
+            "word": "Dispenser",
+            "phoneme": []
+        }
+    ],
+    "intents": [
+        {
+            "name": "DISPENSE",
+            "nodes": [
+                {
+                    "required": true,
+                    "value": {
+                        "type": "text",
+                        "phrases": [
+                            "dispense",
+                            "give me",
+                            "I want",
+                            "pour"
+                        ]
+                    }
+                },
+                {
+                    "required": true,
+                    "value": {
+                        "type": "variable",
+                        "name": "beverage"
+                    }
+                },
+                {
+                    "required": true,
+                    "value": {
+                        "type": "variable",
+                        "name": "quantity"
+                    }
+                }
+            ]
+        }
+    ],
+    "variables": [
+        {
+            "name": "beverage",
+            "type": "text",
+            "phrases": [
+                "water",
+                "juice",
+                "coffee"
+            ],
+            "ranges": null,
+            "units": null
+        },
+        {
+            "name": "quantity",
+            "type": "integer",
+            "phrases": null,
+            "ranges": [
+                "150to550by5"
+            ],
+            "units": [
+                [
+                    ""
+                ]
+            ]
+        }
+    ]
+}

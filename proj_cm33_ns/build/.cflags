@@ -1,0 +1,1 @@
+-c -mcpu=cortex-m33 -O0 -g -DMTB_LLVM_EMBEDDED_ARM -mfloat-abi=softfp -mfpu=fpv5-sp-d16 -mthumb -ffunction-sections -fdata-sections -Wall --target=arm-none-eabi -fintegrated-cc1 -fintegrated-objemitter -fshort-enums -MMD -MP -MF $out.d -MT $out

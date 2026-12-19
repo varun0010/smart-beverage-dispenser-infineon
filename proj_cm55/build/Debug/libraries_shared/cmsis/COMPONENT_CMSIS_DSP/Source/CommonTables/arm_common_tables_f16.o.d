@@ -1,0 +1,12 @@
+C:/Users/s/mtw/PSOC_Edge_mater/proj_cm55/build/Debug/libraries_shared/cmsis/COMPONENT_CMSIS_DSP/Source/CommonTables/arm_common_tables_f16.o: \
+  C:\Users\s\mtw\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Source\CommonTables\arm_common_tables_f16.c \
+  ..\..\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Include\arm_math_types_f16.h \
+  ..\..\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Include\arm_math_types.h \
+  ..\..\mtb_shared\cmsis\release-v6.1.1\Core\Include\cmsis_compiler.h \
+  ..\..\mtb_shared\cmsis\release-v6.1.1\Core\Include\cmsis_clang.h \
+  ..\..\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Include\arm_common_tables_f16.h
+..\..\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Include\arm_math_types_f16.h:
+..\..\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Include\arm_math_types.h:
+..\..\mtb_shared\cmsis\release-v6.1.1\Core\Include\cmsis_compiler.h:
+..\..\mtb_shared\cmsis\release-v6.1.1\Core\Include\cmsis_clang.h:
+..\..\mtb_shared\cmsis\release-v6.1.1\COMPONENT_CMSIS_DSP\Include\arm_common_tables_f16.h:
